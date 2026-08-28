@@ -230,7 +230,7 @@ document.addEventListener("DOMContentLoaded", async () => {
             body: JSON.stringify({ "userid": userid, "api_key": key }),
         })
         const data = await res.json();
-        //console.log(data.success)
+        console.log(data)
         if (data.success) {
             localStorage.setItem("Gemini_api", key)
             alert("key saved successfully please click evaluate response button again")
@@ -243,7 +243,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     })
     evaluate_response.addEventListener("click", async () => {
 
-        evaluate_response.style.visibility = "hidden"
+        // evaluate_response.style.visibility = "hidden"
         const api = localStorage.getItem("Gemini_api")
         if (!api) {
             api_container.style.visibility = "visible"

@@ -118,7 +118,7 @@ def save_key(userid,api_key):
             {"_id": userid},
             {"$set": {"api_key": api_key}}
         )
-        
+    print("result.modified_count",result.modified_count,result)
     return result.modified_count > 0
 def add_llm_result_response(meet_id,mistakes,Rating,Areas_to_improve,Feedback):
     meetings.find_one_and_update({"_id":ObjectId(meet_id)},{"$set":{"is_evaluated":True}})

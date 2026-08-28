@@ -1,3 +1,6 @@
+<!-- STEP 1: create a .env file in that write your mondo db address
+             for ex: #MONGO_URI= mongo_db_key
+     STEP 2: -->
 <!DOCTYPE html>
 <html lang="en">
 
@@ -999,7 +1002,7 @@
                    OVERVIEW PANEL
                    ============================================================ */
         #overviewContainer {
-            display: none;
+            /* display: none; */
             background: var(--bg-card);
             border-radius: var(--radius-lg);
             box-shadow: var(--shadow-xl);
@@ -1710,6 +1713,7 @@
                 </div>
 
                 <div class="footer-right">
+                    <div id="Gemini">
                     <span class="api-label">Gemini API Key</span>
                     <div class="api-input-wrap">
                         <input type="password" id="apikey" placeholder="Enter API key" aria-label="Gemini API key">
@@ -1719,6 +1723,7 @@
                     </div>
                     <button id="GeminiAPI" class="btn-save-key">Save Key</button>
                     <span id="saveFeedback" class="save-success hidden">✓ Saved!</span>
+                    </div>
                 </div>
 
             </footer>

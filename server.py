@@ -229,7 +229,7 @@ def savekey():
         api_key=data["api_key"]
         #print("use",user_id)
         res=save_key(user_id,api_key)
-        #print(res)
+        print(res)
         if(res):
             return ({"success":True})
         else:
@@ -238,4 +238,4 @@ def savekey():
         return ({"success":False})
 if __name__ == "__main__":
     port = int(os.environ.get("PORT", 5000))
-    socketio.run(app, host="0.0.0.0", port=port)
+    socketio.run(app, host="0.0.0.0", port=port,debug=True)

@@ -5,8 +5,9 @@ from pydantic import BaseModel
 from typing import List
 
 import re ,json
-
-llm=ChatGoogleGenerativeAI(model='gemini-2.5-flash',api_key="AIzaSyA8Tv_4hjsxgz2XivgdTUYDwb09XFrSgFg")
+import os
+gemini_api=os.getenv("GEMINI")
+llm=ChatGoogleGenerativeAI(model='gemini-2.5-flash',api_key="GEMINI")
 class Evaluation(BaseModel):
     Mistakes: List[str]
     Rating: int
@@ -75,7 +76,7 @@ start=datetime.now()
 def evaluate_responses(responses, api_key):
 
     llm = ChatGoogleGenerativeAI(
-        model="gemini-3.5-flash",
+        model="gemini-2.5-flash",
         api_key=api_key
     )
     structured_llm = llm.with_structured_output(Evaluation)
